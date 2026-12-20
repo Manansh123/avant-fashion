@@ -182,7 +182,7 @@ export default function TryonPage() {
         setTryonResultUrl(null);
 
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 100000);
+        const timeoutId = setTimeout(() => controller.abort(), 180000);
 
         try {
             const fd = new FormData();
@@ -211,7 +211,11 @@ export default function TryonPage() {
             setTryonResultUrl(data.imageUrl);
         } catch (err) {
             console.error('Try-on error:', err);
-            setTryonError(err.message || 'Try-on request failed. Please try again.');
+            if (err.name === 'AbortError') {
+                setTryonError('Try-on timed out (the free GPU queue took too long). Please retry in a moment.');
+            } else {
+                setTryonError(err.message || 'Try-on request failed. Please try again.');
+            }
         } finally {
             clearTimeout(timeoutId);
             setIsGenerating(false);

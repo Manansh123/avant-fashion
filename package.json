@@ -2,10 +2,10 @@
   "name": "manansh_project",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node index.js",
+    "start": "node server.js",
+    "dev": "node server.js",
     "build": "vite build",
     "build:react": "vite build",
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -20,13 +20,16 @@
     "cloudinary": "^1.41.3",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "express-rate-limit": "^8.7.6",
     "google-auth-library": "^10.9.1",
     "mongoose": "^8.23.0",
     "multer": "^2.1.1",
     "multer-storage-cloudinary": "^4.0.0",
+    "node-cache": "^5.1.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sharp": "^0.35.3"
+    "sharp": "^0.35.3",
+    "undici": "^8.14.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.1.2",
