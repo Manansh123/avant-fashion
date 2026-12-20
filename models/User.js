@@ -16,7 +16,7 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String
         // NOTE: not required anymore — Google Sign-In users never set a password.
-        // Local signup still always sends one (enforced in index.js /api/signup).
+        // Local signup still always sends one (enforced in controllers/auth.controller.js).
     },
     googleId: {
         type: String,
